@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# e-Stat の元データは残す（ビルドを再現できるようにするため）

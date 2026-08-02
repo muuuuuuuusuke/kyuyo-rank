@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
+/*
+  扱うのは、人が自分の給料を他人と比べる場面。
+  煽ると嘘くさくなり、無味だと読まれない。
+  紙のような明るさ・落ち着いた緑・数字だけを大きく、の3点で組む。
+
+  ダークモードは持たない。分布グラフの帯と「あなたの位置」の対比が
+  明暗の反転で崩れ、両対応にすると読みにくいほうへ寄るため。
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f7f5;
+  --paper-raised: #ffffff;
+  --ink: #171c19;
+  --ink-soft: #4a544e;
+  --ink-faint: #7d867f;
+  --line: #dfe3df;
+  --accent: #2f6b57;
+  --accent-soft: #e6efeb;
+  /* 自分の位置を示す唯一の色。他のどこにも使わない。 */
+  --you: #c0552f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-you: var(--you);
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "palt";
+}
+
+/* 見出しと数字だけを大きく取り、本文は小さく静かに置く。 */
+.display {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.figure {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
 }
