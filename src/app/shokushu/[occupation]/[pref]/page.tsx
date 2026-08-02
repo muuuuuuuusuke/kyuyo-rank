@@ -35,7 +35,9 @@ export async function generateMetadata({
   const stat = getPrefectureStat(occupation, "total", pref);
   if (!stat) return {};
   return {
-    title: `${prefFullName(pref)}の${occ.label}の給与相場｜平均月給と年収`,
+    title: {
+      absolute: `${prefFullName(pref)}の${occ.label}の給与相場｜平均月給・年収と全国順位`,
+    },
     description:
       `${prefFullName(pref)}の${occ.label}の給与相場は、所定内給与額が月${man(stat.scheduledMonthly)}、` +
       `年収の目安が${manYear(annualIncome(stat))}。全国平均や他県との比較を、` +

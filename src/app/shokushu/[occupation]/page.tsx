@@ -32,7 +32,10 @@ export async function generateMetadata({
   if (!occ) return {};
   const national = getPrefectureStat(occupation, "total", "全国");
   return {
-    title: `${occ.label}の給与相場ランキング｜都道府県別の平均給与と分布`,
+    // ページ名だけで内容も媒体名も足りているので、サイト名の接尾辞を付けない。
+    title: {
+      absolute: `${occ.label}の給与相場ランキング｜都道府県別の平均給与と分布`,
+    },
     description:
       `${occ.label}の給与相場は、所定内給与額が全国平均で月${man(national?.scheduledMonthly ?? 0)}、` +
       `年収の目安が${manYear(annualIncome(national!))}。` +

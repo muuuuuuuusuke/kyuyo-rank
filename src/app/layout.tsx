@@ -5,6 +5,8 @@ import "./globals.css";
 
 const SITE_URL = "https://kyuyo-rank.vercel.app";
 const SITE_NAME = "医療・介護の給与相場ランキング";
+/** タイトルの接尾辞。ページ側で十分に名乗れているところは absolute で外す。 */
+const TITLE_SUFFIX = "給与相場ランキング";
 const DESCRIPTION =
   "看護師・保育士・介護職員・ケアマネ・リハビリ職の給与相場を、都道府県別のランキングで。" +
   `自分の月給が同じ職種の中で下から何%かも分かります。厚生労働省「${META.survey}」の実際の分布を使った計算です。`;
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "医療・介護の給与相場ランキング｜都道府県別の平均給与と、自分の順位",
-    template: `%s｜${SITE_NAME}`,
+    template: `%s｜${TITLE_SUFFIX}`,
   },
   description: DESCRIPTION,
   openGraph: {
