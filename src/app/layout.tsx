@@ -18,6 +18,11 @@ export const metadata: Metadata = {
     template: `%s｜${TITLE_SUFFIX}`,
   },
   description: DESCRIPTION,
+  // Search Console の所有権確認。トークンは Google アカウント単位で発行されるため
+  // 他サイトと同じ値になる。確認後に外すと所有権が失効するので残しておく。
+  verification: {
+    google: "KPe0iMIzhr19t3Ml_nAZBxmRBeS5A_svFCPMSfH3Tv4",
+  },
   openGraph: {
     title: SITE_NAME,
     description: DESCRIPTION,
