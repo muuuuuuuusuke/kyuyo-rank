@@ -17,6 +17,7 @@ import {
   rankPrefectures,
   type Sex,
 } from "@/lib/wage";
+import { RakutenItems } from "@/components/RakutenItems";
 
 export function generateStaticParams() {
   return OCCUPATIONS.map((o) => ({ occupation: o.key }));
@@ -139,6 +140,14 @@ export default async function OccupationPage({
           ))}
         </ol>
       </section>
+
+      {occupation === "nurse" && (
+        <RakutenItems
+          group="nurse_shoes"
+          heading="現場の消耗品：ナースシューズ"
+          note="レビュー件数の多い順に取得しています。給与の統計とは関係のない広告枠です。"
+        />
+      )}
 
       <section className="mt-14">
         <p className="label">ほかの職種</p>
