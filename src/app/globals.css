@@ -31,7 +31,9 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-you: var(--you);
-  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  /* 丸ゴシック。医療・介護の読み手に向けて、角を落とす。
+     技術職側(tech-kyuyo)は IBM Plex の硬いゴシックで対にしている。 */
+  --font-sans: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
 }
 
 html {
